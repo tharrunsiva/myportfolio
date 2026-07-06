@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tharrun S | MERN & Data Analyst Portfolio</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           CSS VARIABLES & THEME SETUP
+           ========================================= */
+        :root {
+            --bg-primary: #000000;
+            --bg-secondary: #0a0a0a;
+            --bg-tertiary: #131313;
+            
+            --accent-blue: #00d4ff;
+            --accent-purple: #a855f7;
+            --accent-green: #00ff88;
+            
+            --text-main: #ffffff;
+            --text-muted: #b3b3b3; 
+            --text-highlight: #e2e8f0;
+            
+            --glass-bg: rgba(20, 20, 20, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            opacity: 0;
+            animation: pageFadeIn 1.5s forwards ease-in-out;
+            margin-bottom: 80px;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--text-main);
+        }
+
+        .code-font {
+            font-family: 'Fira Code', monospace;
+            color: var(--accent-blue);
+        }
+
+        /* =========================================
+           NEW: TOP GLOW BAR & PULSE ANIMATIONS
+           ========================================= */
+        .top-glow-bar {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple), var(--accent-green), var(--accent-blue));
+            background-size: 200% 200%;
+            animation: gradientMove 3s ease infinite;
+            z-index: 9999;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.8);
+        }
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .pulse-dot {
+            width: 10px; height: 10px;
+            background-color: var(--accent-green);
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 10px var(--accent-green);
+            animation: pulse-dot-anim 1.5s infinite;
+        }
+        @keyframes pulse-dot-anim {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(0, 255, 136, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 255, 136, 0); }
+        }
+
+        /* =========================================
+           ANIMATIONS (KEYFRAMES)
+           ========================================= */
+        @keyframes pageFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes navSlideUp {
+            from { transform: translate(-50%, 100%); opacity: 0; }
+            to { transform: translate(-50%, 0); opacity: 1; }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================
+           UTILITY CLASSES (GLASS & NEON)
+           ========================================= */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            box-shadow: var(--glass-shadow);
+            transition: all 0.4s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.2);
+        }
+
+        .text-neon-blue { color: var(--accent-blue) !important; text-shadow: 0 0 12px rgba(0, 212, 255, 0.5); }
+        .text-neon-purple { color: var(--accent-purple) !important; text-shadow: 0 0 12px rgba(168, 85, 247, 0.5); }
+        .text-neon-green { color: var(--accent-green) !important; text-shadow: 0 0 12px rgba(0, 255, 136, 0.5); }
+
+        .btn-neon {
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--accent-blue);
+            border: 1px solid var(--accent-blue);
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .btn-neon:hover {
+            background: var(--accent-blue);
+            color: var(--bg-primary);
+            box-shadow: 0 0 20px var(--accent-blue);
+            transform: scale(1.05);
+        }
+        
+        .btn-neon-purple {
+            background: rgba(168, 85, 247, 0.1);
+            color: var(--accent-purple);
+            border-color: var(--accent-purple);
+        }
+        .btn-neon-purple:hover {
+            background: var(--accent-purple);
+            color: var(--bg-primary);
+            box-shadow: 0 0 20px var(--accent-purple);
+        }
+
+        /* =========================================
+           NAVIGATION: BOTTOM FLOATING DOCK
+           ========================================= */
+        .dock-nav {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(15, 15, 15, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            padding: 12px 24px;
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+            animation: navSlideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .dock-item {
+            color: var(--text-muted);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            font-size: 1.3rem;
+        }
+
+        .dock-item:hover, .dock-item.active {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--accent-blue);
+            transform: translateY(-8px) scale(1.15);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+
+        .dock-label {
+            position: absolute;
+            top: -45px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--accent-blue);
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-main);
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+            pointer-events: none;
+            white-space: nowrap;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .dock-item:hover .dock-label {
+            opacity: 1;
+            visibility: visible;
+            top: -55px;
+        }
+
+        /* =========================================
+           HERO & NEW PROFILE IMAGE STYLE
+           ========================================= */
+        #home {
+            background: radial-gradient(circle at 10% 20%, rgba(0, 212, 255, 0.08) 0%, transparent 45%),
+                        radial-gradient(circle at 90% 80%, rgba(168, 85, 247, 0.08) 0%, transparent 45%);
+            position: relative;
+        }
+        
+        /* NEW: Much larger, non-circular portrait frame with futuristic corner brackets */
+        .profile-img-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            height: 480px;
+            margin: 0 auto;
+            border-radius: 2rem;
+            padding: 6px;
+            background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 50%, var(--accent-green) 100%);
+            animation: float 6s ease-in-out infinite;
+            box-shadow: 0 0 50px rgba(168, 85, 247, 0.4);
+        }
+        
+        /* Cyberpunk Corner accents */
+        .profile-img-container::before {
+            content: ''; position: absolute; top: -15px; left: -15px; width: 60px; height: 60px;
+            border-top: 4px solid var(--accent-blue); border-left: 4px solid var(--accent-blue);
+            border-top-left-radius: 1rem; z-index: 10;
+        }
+        .profile-img-container::after {
+            content: ''; position: absolute; bottom: -15px; right: -15px; width: 60px; height: 60px;
+            border-bottom: 4px solid var(--accent-purple); border-right: 4px solid var(--accent-purple);
+            border-bottom-right-radius: 1rem; z-index: 10;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 1.8rem;
+            object-fit: cover;
+            border: 4px solid var(--bg-primary);
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 4px;
+            height: 1em;
+            background-color: var(--accent-blue);
+            animation: blink 1s step-end infinite;
+            vertical-align: middle;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* Skills Chips & Progress Bars */
+        .progress {
+            height: 8px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: visible;
+        }
+        .progress-bar {
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-blue));
+            border-radius: 4px;
+            position: relative;
+            width: 0; 
+            transition: width 1.5s ease-in-out;
+            box-shadow: 0 0 12px var(--accent-blue);
+        }
+
+        /* Education Timeline */
+        .timeline {
+            border-left: 2px solid rgba(0, 212, 255, 0.3);
+            padding-left: 30px;
+            margin-left: 20px;
+            position: relative;
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+        }
+        .timeline-item::before {
+            content: ''; position: absolute; left: -37px; top: 5px; width: 12px; height: 12px;
+            border-radius: 50%; background: var(--bg-primary); border: 2px solid var(--accent-blue);
+            box-shadow: 0 0 10px var(--accent-blue); transition: 0.3s;
+        }
+        .timeline-item:hover::before {
+            background: var(--accent-blue); transform: scale(1.4); box-shadow: 0 0 20px var(--accent-blue);
+        }
+
+        /* Contact Form */
+        .custom-input {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            transition: 0.3s;
+        }
+        .custom-input:focus {
+            background: rgba(255,255,255,0.08); border-color: var(--accent-blue);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2); color: var(--text-main);
+        }
+        .custom-input::placeholder { color: var(--text-muted); opacity: 0.7; }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(to top, var(--bg-secondary), var(--bg-primary));
+            border-top: 1px solid var(--glass-border);
+            padding-bottom: 100px;
+        }
+        .social-icon {
+            color: var(--text-highlight); font-size: 1.5rem; margin: 0 12px; transition: 0.3s;
+        }
+        .social-icon:hover {
+            color: var(--accent-blue); transform: translateY(-5px) scale(1.1);
+            text-shadow: 0 0 20px var(--accent-blue);
+        }
+
+        .bg-darker { background-color: var(--bg-secondary); }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#floating-dock" data-bs-root-margin="0px 0px -40%" data-bs-smooth-scroll="true" tabindex="0">
+
+    <div class="top-glow-bar"></div>
+
+    <nav id="floating-dock" class="dock-nav">
+        <a href="#home" class="dock-item" aria-label="Home">
+            <i class="bi bi-house-door"></i>
+            <span class="dock-label">Home</span>
+        </a>
+        <a href="#about" class="dock-item" aria-label="About">
+            <i class="bi bi-person"></i>
+            <span class="dock-label">About</span>
+        </a>
+        <a href="#skills" class="dock-item" aria-label="Skills">
+            <i class="bi bi-cpu"></i>
+            <span class="dock-label">Skills</span>
+        </a>
+        <a href="#projects" class="dock-item" aria-label="Projects">
+            <i class="bi bi-grid-1x2"></i>
+            <span class="dock-label">Projects</span>
+        </a>
+        <a href="#education" class="dock-item" aria-label="Education">
+            <i class="bi bi-mortarboard"></i>
+            <span class="dock-label">Education</span>
+        </a>
+        <a href="#contact" class="dock-item" aria-label="Contact">
+            <i class="bi bi-envelope"></i>
+            <span class="dock-label">Contact</span>
+        </a>
+    </nav>
+
+    <section id="home" class="min-vh-100 d-flex align-items-center pt-4">
+        <div class="container">
+            <div class="row align-items-center g-5 flex-column-reverse flex-lg-row">
+                
+                <div class="col-lg-6 reveal">
+                    <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-4" style="background: rgba(0,255,136,0.1); border: 1px solid rgba(0,255,136,0.3);">
+                        <span class="pulse-dot"></span>
+                        <span class="text-neon-green small fw-bold tracking-wide">AVAILABLE FOR NEW PROJECTS</span>
+                    </div>
+
+                    <p class="code-font text-neon-purple mb-2 fw-bold">&lt;init_portfolio&gt;</p>
+                    <h1 class="display-3 fw-bold mb-3 text-white">
+                        I'm <span id="typing-text" class="text-neon-blue"></span><span class="typing-cursor"></span>
+                    </h1>
+                    <h3 class="fw-light mb-4 text-highlight">MERN Stack Dev | Data Analyst</h3>
+                    <p class="text-white mb-5 fs-6 lh-lg">
+                        A MERN Stack Developer who blends powerful backend systems with clean, responsive user interfaces. I love exploring data, building interactive web experiences, and turning ideas into scalable digital products.
+                    <div class="d-flex gap-3">
+                        <a href="#projects" class="btn btn-neon px-4 py-2">View Projects <i class="bi bi-arrow-right ms-2"></i></a>
+                        <a href="#contact" class="btn btn-neon btn-neon-purple px-4 py-2">Hire Me</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 text-center reveal">
+                    <div class="profile-img-container">
+                        <img src="C:\Users\ASUS\Documents\VINSUP MERN\Edited Putrajaya.jpg" alt="Developer Profile" class="profile-img">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-5 bg-darker">
+        <div class="container py-5">
+            <div class="text-center mb-5 reveal">
+                <h2 class="text-neon-blue mb-2">About Me</h2>
+                <div class="code-font text-white">const userProfile = { status: "Active" }</div>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="glass-card p-4 p-md-5 reveal">
+                        <div class="row g-4 align-items-center">
+                            <div class="col-md-7 border-end border-secondary">
+                                <h4 class="mb-4 text-white fw-bold">Engineering Data & Interfaces</h4>
+                                <p class="text-highlight lh-lg mb-0" style="color: #e2e8f0;">
+                                    I specialize in building full-stack web applications using the MERN stack, focusing on combining strong backend architecture 
+                                    with clean and responsive user interfaces. I am passionate about working with databases, exploring SQL and data analysis techniques, 
+                                    and turning raw data into meaningful insights. Alongside my technical journey, I actively participate in Rotaract leadership initiatives, 
+                                    developing both my technical and organizational skills.                                </p>
+                            </div>
+                            <div class="col-md-5">
+                                <ul class="list-unstyled code-font text-highlight small lh-lg m-0 ps-3">
+                                    <li><strong class="text-neon-purple">Name:</strong> Tharrun S</li>
+                                    <li><strong class="text-neon-purple">Reg No:</strong> 24106058</li>
+                                    <li><strong class="text-neon-purple">DOB:</strong> 1 Oct 2006</li>
+                                    <li><strong class="text-neon-purple">Role:</strong> Developer & Designer</li>
+                                    <li><strong class="text-neon-purple">Location:</strong> Coimbatore, TN</li>
+                                    <li class="mt-2"><strong class="text-neon-green fs-6">● Available for Hire</strong></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-5">
+        <div class="container py-5">
+            <div class="text-center mb-5 reveal">
+                <h2 class="text-neon-purple mb-2">Technical Arsenal</h2>
+                <div class="code-font text-white">sys.loadModules(['MERN', 'DataAnalytics'])</div>
+            </div>
+
+            <div class="row g-5 justify-content-center reveal">
+                
+                <div class="col-lg-5">
+                    <h4 class="text-white mb-4 border-bottom border-secondary pb-2"><i class="bi bi-stack text-neon-blue me-2"></i> MERN Stack & DevOps</h4>
+                    
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="fw-semibold text-highlight">MongoDB & SQL</span>
+                        </div>
+                        <div class="progress"><div class="progress-bar skill-bar" role="progressbar" data-width="90%"></div></div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="fw-semibold text-highlight">Express.js & Node.js</span>
+                        </div>
+                        <div class="progress"><div class="progress-bar skill-bar" role="progressbar" data-width="85%"></div></div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="fw-semibold text-highlight">React.js & Redux</span>
+                        </div>
+                        <div class="progress"><div class="progress-bar skill-bar" role="progressbar" data-width="88%"></div></div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="fw-semibold text-highlight">HTML5 / CSS3 / Bootstrap</span>
+                        </div>
+                        <div class="progress"><div class="progress-bar skill-bar" role="progressbar" data-width="95%"></div></div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <h4 class="text-white mb-4 border-bottom border-secondary pb-2"><i class="bi bi-bar-chart-fill text-neon-purple me-2"></i> Data & Design</h4>
+                    
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="fw-semibold text-highlight">Python (Pandas, NumPy)</span>
+                        </div>
+                        <div class="progress"><div class="progress-bar skill-bar" role="progressbar" data-width="85%"></div></div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="fw-semibold text-highlight">Data Mining & DBMS</span>
+                        </div>
+                        <div class="progress"><div class="progress-bar skill-bar" role="progressbar" data-width="80%"></div></div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="fw-semibold text-highlight">UI/UX Design (Figma)</span>
+                        </div>
+                        <div class="progress"><div class="progress-bar skill-bar" role="progressbar" data-width="92%"></div></div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="fw-semibold text-highlight">Graphic Design (Logos & Editing)</span>
+                        </div>
+                        <div class="progress"><div class="progress-bar skill-bar" role="progressbar" data-width="95%"></div></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-5 bg-darker">
+        <div class="container py-5">
+            <div class="text-center mb-5 reveal">
+                <h2 class="text-neon-blue mb-2">Featured Projects</h2>
+                <div class="code-font text-muted">git checkout -b portfolio</div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4 reveal">
+                    <div class="glass-card h-100 d-flex flex-column overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" alt="MERN Dashboard" class="img-fluid border-bottom border-secondary" style="height: 200px; object-fit: cover;">
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <h5 class="text-white fw-bold">MERN Analytics Dashboard</h5>
+                            <p class="text-highlight small mb-4 lh-base">A full-stack tracking system built with MongoDB, Express, React, and Node. Visualizes complex datasets utilizing dynamic charting libraries.</p>
+                            <div class="mt-auto d-flex gap-2">
+                                <a href="#" class="btn btn-sm btn-neon"><i class="bi bi-github"></i> GitHub</a>
+                                <a href="#" class="btn btn-sm btn-neon btn-neon-purple"><i class="bi bi-box-arrow-up-right"></i> Live</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 reveal" style="transition-delay: 0.1s;">
+                    <div class="glass-card h-100 d-flex flex-column overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80" alt="Data Mining Algo" class="img-fluid border-bottom border-secondary" style="height: 200px; object-fit: cover;">
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <h5 class="text-white fw-bold">Apriori Data Mining Engine</h5>
+                            <p class="text-highlight small mb-4 lh-base">A Python-based application that executes market basket analysis using Apriori algorithms and outputs SQL-backed reports.</p>
+                            <div class="mt-auto d-flex gap-2">
+                                <a href="#" class="btn btn-sm btn-neon"><i class="bi bi-github"></i> GitHub</a>
+                                <a href="#" class="btn btn-sm btn-neon btn-neon-purple"><i class="bi bi-box-arrow-up-right"></i> Live</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 reveal" style="transition-delay: 0.2s;">
+                    <div class="glass-card h-100 d-flex flex-column overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1614680376573-df3480f0c6ff?auto=format&fit=crop&w=600&q=80" alt="Graphic Design UI" class="img-fluid border-bottom border-secondary" style="height: 200px; object-fit: cover;">
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <h5 class="text-white fw-bold">BlueFrame Graphics Studio</h5>
+                            <p class="text-highlight small mb-4 lh-base">A sleek, neon-themed portfolio demonstrating custom graphic manipulations, logo designs, and Ghibli-styled artwork.</p>
+                            <div class="mt-auto d-flex gap-2">
+                                <a href="#" class="btn btn-sm btn-neon"><i class="bi bi-github"></i> GitHub</a>
+                                <a href="#" class="btn btn-sm btn-neon btn-neon-purple"><i class="bi bi-box-arrow-up-right"></i> Live</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" class="py-5">
+        <div class="container py-5">
+            <div class="text-center mb-5 reveal">
+                <h2 class="text-neon-purple mb-2">Education & Experience</h2>
+                <div class="code-font text-muted">SELECT * FROM timeline ORDER BY date DESC</div>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="timeline reveal">
+                        
+                        <div class="timeline-item glass-card p-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h5 class="m-0 text-neon-blue fw-bold">B.Sc Computer Science</h5>
+                                <span class="badge bg-transparent border border-secondary text-highlight">2024 - Present</span>
+                            </div>
+                            <h6 class="text-white mb-3 fw-semibold">Sri Ramakrishna College of Arts and Science, Coimbatore</h6>
+                            <p class="text-highlight small m-0 lh-lg">Currently in Semester V, expanding knowledge in core computer science subjects including programming, database management systems,
+                                 data structures, and data mining, while strengthening problem-solving and software development skills.</p>
+                        </div>
+
+                        <div class="timeline-item glass-card p-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h5 class="m-0 text-neon-green fw-bold">Data Analyst Intern</h5>
+                                <span class="badge bg-transparent border border-secondary text-highlight">2026 April - 2026 May</span>
+                            </div>
+                            <h6 class="text-white mb-3 fw-semibold">Edu Tantr, Bangalore</h6>
+                            <p class="text-highlight small m-0 lh-lg">I have also worked as a Data Analyst for 2 months, gaining hands-on experience in real-time projects and developing practical skills in data handling, analysis, and visualization to extract meaningful insights from datasets.</p>
+                        </div>
+
+                        <div class="timeline-item glass-card p-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h5 class="m-0 text-neon-blue fw-bold">Club Service Director</h5>
+                                <span class="badge bg-transparent border border-secondary text-highlight">Ongoing</span>
+                            </div>
+                            <h6 class="text-white mb-3 fw-semibold">Rotaract Club of Srcas</h6>
+                            <p class="text-highlight small m-0 lh-lg">Actively managing data logistics, event records, and administrative rosters for over 40+ members, building foundational organizational and people skills.</p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-5 bg-darker">
+        <div class="container py-5">
+            <div class="text-center mb-5 reveal">
+                <h2 class="text-neon-green mb-2">Initialize Connection</h2>
+                <div class="code-font text-muted">System.out.println("Let's talk!");</div>
+            </div>
+
+            <div class="row g-5 justify-content-center">
+                <div class="col-lg-4 reveal">
+                    <div class="glass-card p-4 h-100 d-flex flex-column justify-content-center gap-4">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="p-3 rounded-circle border border-secondary text-neon-blue bg-dark">
+                                <i class="bi bi-envelope-fill fs-4"></i>
+                            </div>
+                            <div>
+                                <h6 class="text-white mb-1 fw-bold">Email</h6>
+                                <p class="text-highlight small m-0">tharrunsiva@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="p-3 rounded-circle border border-secondary text-neon-purple bg-dark">
+                                <i class="bi bi-github fs-4"></i>
+                            </div>
+                            <div>
+                                <h6 class="text-white mb-1 fw-bold">GitHub Repository</h6>
+                                <p class="text-highlight small m-0">github.com/tharruns</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="p-3 rounded-circle border border-secondary text-neon-green bg-dark">
+                                <i class="bi bi-geo-alt-fill fs-4"></i>
+                            </div>
+                            <div>
+                                <h6 class="text-white mb-1 fw-bold">Location</h6>
+                                <p class="text-highlight small m-0">Coimbatore, Tamil Nadu</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 reveal" style="transition-delay: 0.2s;">
+                    <form class="glass-card p-4 p-md-5" onsubmit="event.preventDefault(); alert('Message sent successfully!');">
+                        <div class="mb-4">
+                            <label class="form-label text-highlight small code-font fw-bold">NAME</label>
+                            <input type="text" class="form-control custom-input py-2 text-white" placeholder="Tharrun" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label text-highlight small code-font fw-bold">EMAIL</label>
+                            <input type="email" class="form-control custom-input py-2 text-white" placeholder="tharrunsiva@gmail.com" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label text-highlight small code-font fw-bold">MESSAGE</label>
+                            <textarea class="form-control custom-input py-2 text-white" rows="4" placeholder="Hello, I would like to collaborate..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-neon w-100 py-3 fw-bold fs-6">Transmit Message <i class="bi bi-send ms-2"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer py-5 text-center mt-auto">
+        <div class="container reveal">
+            <h3 class="text-white mb-3 fw-bold">Tharrun<span class="text-neon-blue">S.</span></h3>
+            <p class="text-highlight code-font mb-4">"Design. Code. Innovate. Repeat."</p>
+            
+            <div class="d-flex justify-content-center gap-3 mb-4">
+                <a href="#" class="social-icon"><i class="bi bi-github"></i></a>
+                <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+                <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+            </div>
+            
+            <p class="text-muted small m-0 fw-semibold">© 2026 Tharrun S. Crafted with HTML, CSS, & Bootstrap 5.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Typing Animation logic
+            const textArray = ["Tharrun S", "a Full Stack Learner"];
+            const typingDelay = 120;
+            const erasingDelay = 80;
+            const newTextDelay = 2000; 
+            let textArrayIndex = 0;
+            let charIndex = 0;
+            const typedTextSpan = document.getElementById("typing-text");
+
+            function type() {
+                if (charIndex < textArray[textArrayIndex].length) {
+                    typedTextSpan.textContent += textArray[textArrayIndex].charAt(charIndex);
+                    charIndex++;
+                    setTimeout(type, typingDelay);
+                } else {
+                    setTimeout(erase, newTextDelay);
+                }
+            }
+
+            function erase() {
+                if (charIndex > 0) {
+                    typedTextSpan.textContent = textArray[textArrayIndex].substring(0, charIndex - 1);
+                    charIndex--;
+                    setTimeout(erase, erasingDelay);
+                } else {
+                    textArrayIndex++;
+                    if (textArrayIndex >= textArray.length) textArrayIndex = 0;
+                    setTimeout(type, typingDelay + 500);
+                }
+            }
+
+            setTimeout(type, 1500);
+
+            // 2. Intersection Observer for Scroll Reveal & Progress Bars
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        
+                        // Handle progress bar fills
+                        if (entry.target.id === 'skills' || entry.target.querySelector('.skill-bar')) {
+                            const bars = entry.target.querySelectorAll('.skill-bar');
+                            bars.forEach(bar => {
+                                const targetWidth = bar.getAttribute('data-width');
+                                bar.style.width = targetWidth;
+                            });
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach((el) => {
+                observer.observe(el);
+            });
+
+            const skillsSection = document.getElementById('skills');
+            if(skillsSection) observer.observe(skillsSection);
+            
+            // 3. Highlight Dock Navigation Items on Scroll
+            const sections = document.querySelectorAll("section");
+            const navLinks = document.querySelectorAll(".dock-item");
+
+            window.addEventListener("scroll", () => {
+                let current = "";
+                sections.forEach((section) => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (scrollY >= sectionTop - 200) {
+                        current = section.getAttribute("id");
+                    }
+                });
+
+                navLinks.forEach((link) => {
+                    link.classList.remove("active");
+                    if (link.getAttribute("href").includes(current)) {
+                        link.classList.add("active");
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
